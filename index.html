@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Promised Neverland · Grace Field Escape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <!-- Cabecera -->
+  <header class="topbar">
+    <div class="logo-area">
+      <div class="logo-badge">63194</div>
+      <div class="logo-text">
+        <span class="title">GRACE FIELD HOUSE</span>
+        <span class="subtitle">LA VERDAD DETRÁS DEL MURO</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-vista="act1">1. Historia</button>
+      <button class="tab-btn" data-vista="act2">2. Buscar Pistas</button>
+      <button class="tab-btn" data-vista="act3">3. Rompecabezas</button>
+      <button class="tab-btn" data-vista="act4">4. Biblioteca</button>
+      <button class="tab-btn" data-vista="act5">5. El Muro</button>
+      <button class="tab-btn tab-final" data-vista="final">★ Puntajes (Quicksort)</button>
+    </nav>
+  </header>
+
+  <!-- Contenedor principal -->
+  <main class="contenedor-principal">
+
+    <!-- ACTIVIDAD 1: HISTORIA DEL ANIME -->
+    <section id="vista-act1" class="vista activa">
+      <div class="historia-escena" id="historiaEscena">
+        <div class="escena-header">
+          <span class="capitulo-tag" id="historiaCapitulo">ACTA I · GRACE FIELD HOUSE</span>
+          <span class="progreso-texto" id="historiaProgreso">1 / 8</span>
+        </div>
+
+        <div class="escena-visual" id="historiaVisual">
+          <div class="personaje-badge" id="historiaPersonaje"></div>
+        </div>
+
+        <div class="caja-dialogo">
+          <p id="historiaTexto">Cargando historia...</p>
+          <div class="dialogo-controles">
+            <button class="btn-secundario" id="btnPrevHistoria" disabled>← Anterior</button>
+            <button class="btn-primario" id="btnNextHistoria">Continuar →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 2: BUSCAR OBJETOS -->
+    <section id="vista-act2" class="vista">
+      <div class="escena-header">
+        <span class="capitulo-tag">ACTIVIDAD 2 · LA NOCHE EN LA PUERTA</span>
+        <span class="progreso-texto" id="act2Stats">Pistas: 0 / ? · Fallos: 0 · Tiempo: 45s</span>
+      </div>
+
+      <p class="instruccion-mision" id="act2Instruccion">
+        El juego determinará cuántas pistas debes encontrar en esta ronda. Haz clic en los objetos escondidos antes de que acabe el tiempo.
+      </p>
+
+      <div class="lista-pistas" id="listaPistas"></div>
+
+      <div class="escenario-busqueda" id="escenarioBusqueda">
+        <div class="decoracion-camion">🚛</div>
+        <div class="decoracion-reja">⛩️</div>
+      </div>
+
+      <div class="dialogo-controles" style="margin-top: 16px;">
+        <span id="act2Mensaje" class="mensaje-estado">Preparando búsqueda...</span>
+        <button class="btn-primario" id="btnNextAct2" style="display: none;">Continuar a Actividad 3 →</button>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 3: ROMPECABEZAS -->
+    <section id="vista-act3" class="vista">
+      <div class="escena-header">
+        <span class="capitulo-tag" id="act3Subtitulo">ACTIVIDAD 3 · ROMPECABEZAS DEL ANIME</span>
+        <span class="progreso-texto" id="act3Stats">Piezas: 0 / 12 · Errores: 0 · Tiempo: 75s</span>
+      </div>
+
+      <p class="instruccion-mision">
+        Las piezas de la escena se revuelven automáticamente. Haz clic en <strong>dos piezas</strong> para intercambiarlas y reconstruir la imagen.
+      </p>
+
+      <div class="controles-imagen-act3">
+        <button type="button" class="btn-secundario" id="btnPreset1Act3">Escena Grace Field</button>
+        <button type="button" class="btn-secundario" id="btnPreset2Act3">Escena La Puerta</button>
+        <button type="button" class="btn-secundario" id="btnRevolverAct3">🔀 Revolver piezas</button>
+      </div>
+
+      <div class="puzzle-4x3-wrapper">
+        <div class="tablero-4x3" id="tablero4x3"></div>
+      </div>
+
+      <div class="dialogo-controles" style="margin-top: 18px;">
+        <span id="act3Mensaje" class="mensaje-estado">Piezas revueltas. Selecciona dos para intercambiarlas...</span>
+        <button class="btn-primario" id="btnNextAct3" style="display: none;">Continuar a Actividad 4 →</button>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 4: BUSCAR EN BIBLIOTECA -->
+    <section id="vista-act4" class="vista">
+      <div class="escena-header">
+        <span class="capitulo-tag">ACTIVIDAD 4 · LOS LIBROS DEL BÚHO</span>
+        <span class="progreso-texto" id="act4Stats">Libros: 0 / ? · Fallos: 0 · Tiempo: 45s</span>
+      </div>
+
+      <p class="instruccion-mision" id="act4Instruccion">
+        Busca en la biblioteca los libros marcados con el sello de Minerva. Los libros sin marca restan <strong>10 puntos</strong>.
+      </p>
+
+      <div class="estanteria-grid" id="estanteriaBiblioteca"></div>
+
+      <div class="dialogo-controles" style="margin-top: 18px;">
+        <span id="act4Mensaje" class="mensaje-estado">Inspeccionando estanterías...</span>
+        <button class="btn-primario" id="btnNextAct4" style="display: none;">Continuar a Actividad 5 →</button>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 5: ROMPECABEZAS DEL MURO -->
+    <section id="vista-act5" class="vista">
+      <div class="escena-header">
+        <span class="capitulo-tag">ACTIVIDAD 5 · EL CRUCE DEL MURO</span>
+        <span class="progreso-texto" id="act5Stats">Tramos: 0 / 6 · Errores: 0 · Tiempo: 60s</span>
+      </div>
+
+      <p class="instruccion-mision">
+        Arma la ruta sobre el muro ordenando los <strong>6 tramos (1 al 6)</strong>. Selecciona dos piezas para intercambiarlas y completar el paso.
+      </p>
+
+      <div class="muro-grid" id="tableroMuro"></div>
+
+      <div class="dialogo-controles" style="margin-top: 18px;">
+        <span id="act5Mensaje" class="mensaje-estado">Ordena los tramos del 1 al 6...</span>
+        <button class="btn-primario" id="btnNextAct5" style="display: none;">Ver Puntajes (Quicksort) ★</button>
+      </div>
+    </section>
+
+    <!-- FINAL: ORDENAR PUNTAJES CON QUICKSORT -->
+    <section id="vista-final" class="vista">
+      <div class="escena-header">
+        <span class="capitulo-tag">CIERRE · ORDENAMIENTO CON QUICKSORT</span>
+        <span class="progreso-texto" id="totalPuntajeFinal">Total: 0 pts</span>
+      </div>
+
+      <p class="instruccion-mision">
+        Aquí se ordenan los puntajes de las 5 actividades mediante el algoritmo <strong>Quicksort</strong> (eligiendo un <strong>pivote</strong>, separando menores y mayores).
+      </p>
+
+      <div class="controles-imagen-act3">
+        <button type="button" class="btn-primario" id="btnEjecutarQuicksort">⚡ Ejecutar Quicksort</button>
+        <button type="button" class="btn-secundario" id="btnAlternarOrdenQS">Orden: Mayor a Menor</button>
+      </div>
+
+      <div class="qs-pasos" id="qsPasosContenedor"></div>
+      <div class="qs-resultado" id="qsResultadoContenedor"></div>
+    </section>
+
+  </main>
+
+  <script src="js/datos.js"></script>
+  <script src="js/quicksort.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
